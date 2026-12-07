@@ -473,6 +473,11 @@ export interface SonarjsRules {
    */
   'sonarjs/link-with-target-blank'?: Linter.RuleEntry<[]>
   /**
+   * Links with identical accessible names should have identical targets
+   * @see https://sonarsource.github.io/rspec/#/rspec/S1101/javascript
+   */
+  'sonarjs/links-identical-texts-different-targets'?: Linter.RuleEntry<[]>
+  /**
    * Files should not have too many lines of code
    * @see https://sonarsource.github.io/rspec/#/rspec/S104/javascript
    */
@@ -961,7 +966,7 @@ export interface SonarjsRules {
    */
   'sonarjs/no-redundant-jump'?: Linter.RuleEntry<[]>
   /**
-   * Optional property declarations should not use both '?' and 'undefined' syntax
+   * Optional properties should not redundantly include 'undefined'
    * @see https://sonarsource.github.io/rspec/#/rspec/S4782/javascript
    */
   'sonarjs/no-redundant-optional'?: Linter.RuleEntry<[]>
@@ -1532,6 +1537,7 @@ type SonarjsFileHeader = []|[{
 // ----- sonarjs/function-name -----
 type SonarjsFunctionName = []|[{
   format?: string
+  ignoreCallArgumentKeys?: boolean
 }]
 // ----- sonarjs/max-lines -----
 type SonarjsMaxLines = []|[{
