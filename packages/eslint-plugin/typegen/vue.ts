@@ -7,7 +7,7 @@ export interface VueRules {
    * Require that function overload signatures be consecutive
    * @see https://typescript-eslint.io/rules/adjacent-overload-signatures
    */
-  '@typescript-eslint/adjacent-overload-signatures'?: Linter.RuleEntry<[]>
+  '@typescript-eslint/adjacent-overload-signatures'?: Linter.RuleEntry<TypescriptEslintAdjacentOverloadSignatures>
   /**
    * Require consistently using either `T[]` or `Array<T>` for arrays
    * @see https://typescript-eslint.io/rules/array-type
@@ -414,6 +414,11 @@ export interface VueRules {
    */
   '@typescript-eslint/no-unsafe-call'?: Linter.RuleEntry<[]>
   /**
+   * Disallow assigning non-instance values to class instance typed locations
+   * @see https://typescript-eslint.io/rules/no-unsafe-class-instance-assignment
+   */
+  '@typescript-eslint/no-unsafe-class-instance-assignment'?: Linter.RuleEntry<[]>
+  /**
    * Disallow unsafe declaration merging
    * @see https://typescript-eslint.io/rules/no-unsafe-declaration-merging
    */
@@ -808,7 +813,7 @@ export interface VueRules {
    */
   'vue/define-macros-order'?: Linter.RuleEntry<VueDefineMacrosOrder>
   /**
-   * enforce declaration style of `defineProps`
+   * enforce declaration style of `defineProps` and `defineModel`
    * @see https://eslint.vuejs.org/rules/define-props-declaration.html
    */
   'vue/define-props-declaration'?: Linter.RuleEntry<VueDefinePropsDeclaration>
@@ -921,7 +926,7 @@ export interface VueRules {
    * require the registered component name to match the imported component name
    * @see https://eslint.vuejs.org/rules/match-component-import-name.html
    */
-  'vue/match-component-import-name'?: Linter.RuleEntry<[]>
+  'vue/match-component-import-name'?: Linter.RuleEntry<VueMatchComponentImportName>
   /**
    * enforce the maximum number of attributes per line
    * @see https://eslint.vuejs.org/rules/max-attributes-per-line.html
@@ -1077,6 +1082,11 @@ export interface VueRules {
    * @see https://eslint.vuejs.org/rules/no-deprecated-html-element-is.html
    */
   'vue/no-deprecated-html-element-is'?: Linter.RuleEntry<[]>
+  /**
+   * disallow using deprecated HTML elements
+   * @see https://eslint.vuejs.org/rules/no-deprecated-html-elements.html
+   */
+  'vue/no-deprecated-html-elements'?: Linter.RuleEntry<VueNoDeprecatedHtmlElements>
   /**
    * disallow using deprecated `inline-template` attribute (in Vue.js 3.0.0+)
    * @see https://eslint.vuejs.org/rules/no-deprecated-inline-template.html
@@ -1698,7 +1708,7 @@ export interface VueRules {
    * require a name property in Vue components
    * @see https://eslint.vuejs.org/rules/require-name-property.html
    */
-  'vue/require-name-property'?: Linter.RuleEntry<[]>
+  'vue/require-name-property'?: Linter.RuleEntry<VueRequireNameProperty>
   /**
    * require props to have a comment
    * @see https://eslint.vuejs.org/rules/require-prop-comment.html
@@ -1979,6 +1989,11 @@ export interface VueRules {
 }
 
 /* ======= Declarations ======= */
+// ----- @typescript-eslint/adjacent-overload-signatures -----
+type TypescriptEslintAdjacentOverloadSignatures = []|[{
+  
+  ignoreAccessors?: boolean
+}]
 // ----- @typescript-eslint/array-type -----
 type TypescriptEslintArrayType = []|[{
   
@@ -3769,6 +3784,10 @@ type VueMatchComponentFileName = []|[{
   extensions?: string[]
   shouldMatchCase?: boolean
 }]
+// ----- vue/match-component-import-name -----
+type VueMatchComponentImportName = []|[{
+  ignoreConflictingNames?: boolean
+}]
 // ----- vue/max-attributes-per-line -----
 type VueMaxAttributesPerLine = []|[{
   singleline?: (number | {
@@ -3888,6 +3907,7 @@ type VueMultilineHtmlElementContentNewline = []|[{
   ignoreWhenEmpty?: boolean
   ignores?: string[]
   allowEmptyLines?: boolean
+  ignoreComments?: boolean
 }]
 // ----- vue/multiline-ternary -----
 type VueMultilineTernary = []|[("always" | "always-multiline" | "never")]
@@ -3926,6 +3946,10 @@ type VueNoConsole = []|[{
 // ----- vue/no-constant-condition -----
 type VueNoConstantCondition = []|[{
   checkLoops?: ("all" | "allExceptWhileTrue" | "none" | true | false)
+}]
+// ----- vue/no-deprecated-html-elements -----
+type VueNoDeprecatedHtmlElements = []|[{
+  ignores?: string[]
 }]
 // ----- vue/no-deprecated-model-definition -----
 type VueNoDeprecatedModelDefinition = []|[{
@@ -4274,6 +4298,7 @@ type VuePaddingLineBetweenTags = []|[{
   blankLine: ("always" | "never" | "consistent")
   prev: string
   next: string
+  betweenConditionalTags?: boolean
 }[]]
 // ----- vue/padding-lines-in-component-definition -----
 type VuePaddingLinesInComponentDefinition = []|[(("always" | "never") | {
@@ -4317,6 +4342,10 @@ type VueRequireMacroVariableName = []|[{
   useSlots?: string
   useAttrs?: string
 }]
+// ----- vue/require-name-property -----
+type VueRequireNameProperty = []|[{
+  checkScriptSetup?: boolean
+}]
 // ----- vue/require-prop-comment -----
 type VueRequirePropComment = []|[{
   type?: ("JSDoc" | "line" | "block" | "any")
@@ -4349,6 +4378,7 @@ type VueSinglelineHtmlElementContentNewline = []|[{
   ignoreWhenEmpty?: boolean
   ignores?: string[]
   externalIgnores?: string[]
+  ignoreComments?: boolean
 }]
 // ----- vue/slot-name-casing -----
 type VueSlotNameCasing = []|[("camelCase" | "kebab-case" | "singleword")]
@@ -4398,7 +4428,7 @@ type VueVOnEventHyphenation = []|[("always" | "never")]|[("always" | "never"), {
   ignoreTags?: string[]
 }]
 // ----- vue/v-on-handler-style -----
-type VueVOnHandlerStyle = []|[(("inline" | "inline-function") | ["method", ("inline" | "inline-function")])]|[(("inline" | "inline-function") | ["method", ("inline" | "inline-function")]), {
+type VueVOnHandlerStyle = []|[(("inline" | "inline-function") | [("method" | "inline"), ("inline" | "inline-function")])]|[(("inline" | "inline-function") | [("method" | "inline"), ("inline" | "inline-function")]), {
   ignoreIncludesComment?: boolean
 }]
 // ----- vue/v-on-style -----

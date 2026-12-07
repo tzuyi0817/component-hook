@@ -7,7 +7,7 @@ export interface TypescriptRules {
    * Require that function overload signatures be consecutive
    * @see https://typescript-eslint.io/rules/adjacent-overload-signatures
    */
-  '@typescript-eslint/adjacent-overload-signatures'?: Linter.RuleEntry<[]>
+  '@typescript-eslint/adjacent-overload-signatures'?: Linter.RuleEntry<TypescriptEslintAdjacentOverloadSignatures>
   /**
    * Require consistently using either `T[]` or `Array<T>` for arrays
    * @see https://typescript-eslint.io/rules/array-type
@@ -414,6 +414,11 @@ export interface TypescriptRules {
    */
   '@typescript-eslint/no-unsafe-call'?: Linter.RuleEntry<[]>
   /**
+   * Disallow assigning non-instance values to class instance typed locations
+   * @see https://typescript-eslint.io/rules/no-unsafe-class-instance-assignment
+   */
+  '@typescript-eslint/no-unsafe-class-instance-assignment'?: Linter.RuleEntry<[]>
+  /**
    * Disallow unsafe declaration merging
    * @see https://typescript-eslint.io/rules/no-unsafe-declaration-merging
    */
@@ -695,6 +700,11 @@ export interface TypescriptRules {
 }
 
 /* ======= Declarations ======= */
+// ----- @typescript-eslint/adjacent-overload-signatures -----
+type TypescriptEslintAdjacentOverloadSignatures = []|[{
+  
+  ignoreAccessors?: boolean
+}]
 // ----- @typescript-eslint/array-type -----
 type TypescriptEslintArrayType = []|[{
   
