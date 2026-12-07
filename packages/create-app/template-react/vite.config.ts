@@ -35,7 +35,7 @@ export default defineConfig({
           groups: [
             {
               name: 'core',
-              test: /node_modules[\\/](?:react|react-dom|react-i18next|react-router-dom|zustand|i18next)[\\/]/,
+              test: /node_modules[\\/](?:react|react-dom|react-i18next|react-router|zustand|i18next)[\\/]/,
             },
             {
               name: 'vendor',
