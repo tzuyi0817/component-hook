@@ -94,7 +94,7 @@ export default vuePreset;
 
 Use `configs.oxfmt` instead of `configs.prettier` to format with [oxfmt](https://oxc.rs/docs/guide/usage/formatter). It discovers `.oxfmtrc.json` (or other oxfmt config files) the same way as the oxfmt CLI, and turns off the stylistic rules that conflict with the formatter. See [Sorting](#sorting) for how this affects `package.json`.
 
-`oxfmt` >= 0.77.0 is a peer dependency. Most package managers install it automatically; otherwise add it yourself:
+`oxfmt` >= 0.81.0 is a peer dependency. Most package managers install it automatically; otherwise add it yourself:
 
 ```bash
 $ pnpm add -D oxfmt
