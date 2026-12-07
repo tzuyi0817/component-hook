@@ -90,9 +90,9 @@ type OxfmtOxfmt = []|[{
       
       groupName?: string
       
-      modifiers?: string[]
+      modifiers?: ("default" | "named" | "side_effect" | "type" | "value" | "wildcard")[]
       
-      selector?: string
+      selector?: ("builtin" | "external" | "import" | "index" | "internal" | "parent" | "sibling" | "side_effect" | "side_effect_style" | "style" | "subpath" | "type")
     }[]
     
     groups?: (string | string[] | {
@@ -166,6 +166,10 @@ type OxfmtOxfmt = []|[{
   ignorePath?: (string | string[])
   
   respectOxfmtDefaultIgnores?: boolean
+  
+  useCache?: boolean
+  
+  useCliConfig?: boolean
   
   useConfig?: boolean
   
@@ -262,9 +266,9 @@ type OxfmtOxfmt = []|[{
           
           groupName?: string
           
-          modifiers?: string[]
+          modifiers?: ("default" | "named" | "side_effect" | "type" | "value" | "wildcard")[]
           
-          selector?: string
+          selector?: ("builtin" | "external" | "import" | "index" | "internal" | "parent" | "sibling" | "side_effect" | "side_effect_style" | "style" | "subpath" | "type")
         }[]
         
         groups?: (string | string[] | {
