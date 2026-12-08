@@ -1,7 +1,7 @@
 {
   "name": "@component-hook/picker",
   "type": "module",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "packageManager": "pnpm@12.26.0",
   "description": "Picker component with vue3 and react",
   "author": "Tzuyi",

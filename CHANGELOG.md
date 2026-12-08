@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.10.0](https://github.com/tzuyi0817/component-hook/compare/v1.9.0...v1.10.0) (2026-12-08)
+
+### Breaking Changes
+
+- **eslint-plugin:** require `oxfmt` >= 0.81.0 ([c621639](https://github.com/tzuyi0817/component-hook/commit/c6216396b1238242267d293dc8eb41014a20886f))
+- **oxlint-config:** require `oxlint` >= 1.96.0 ([0a955f2](https://github.com/tzuyi0817/component-hook/commit/0a955f206525002eb0e94dc38eff4a9c60f48a45))
+
+### Features
+
+- **eslint-plugin:** upgrade `eslint-plugin-oxfmt` to v0.35 ([c621639](https://github.com/tzuyi0817/component-hook/commit/c6216396b1238242267d293dc8eb41014a20886f))
+- **create-app:** migrate the `react` template to `react-router` v8, which replaces `react-router-dom` ([ab0b2a3](https://github.com/tzuyi0817/component-hook/commit/ab0b2a3ffa67b8978975e62bc31f0a1e85347703))
+
 ## [1.9.0](https://github.com/tzuyi0817/component-hook/compare/v1.8.1...v1.9.0) (2026-11-16)
 
 ### Breaking Changes
