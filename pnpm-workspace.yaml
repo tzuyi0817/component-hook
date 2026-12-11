@@ -14,7 +14,7 @@ allowBuilds:
 
 catalog:
   '@microsoft/api-extractor': ^7.60.2
-  eslint: ^9.39.5
+  eslint: ^10.17.0
   oxlint: ^1.96.0
   react: ^19.3.1
   react-dom: ^19.3.1
