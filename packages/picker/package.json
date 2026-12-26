@@ -2,7 +2,7 @@
   "name": "@component-hook/picker",
   "type": "module",
   "version": "1.10.0",
-  "packageManager": "pnpm@12.26.0",
+  "packageManager": "pnpm@12.31.0",
   "description": "Picker component with vue3 and react",
   "author": "Tzuyi",
   "license": "MIT",
@@ -54,7 +54,7 @@
   },
   "devDependencies": {
     "@microsoft/api-extractor": "catalog:",
-    "sass-embedded": "^1.108.2",
+    "sass-embedded": "^1.109.0",
     "vite-plugin-dts": "catalog:"
   }
 }
